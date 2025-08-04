@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="GadgetHubModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="CustomerID" />
+    </Key>
+    <Property Name="CustomerID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK__Order__CustomerI__3E52440B" FromRole="Customer" ToRole="Order" />
+  </EntityType>
+  <EntityType Name="Distributor">
+    <Key>
+      <PropertyRef Name="DistributorID" />
+    </Key>
+    <Property Name="DistributorID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="APIEndpoint" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="AuthDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="OrderFulfillments" Relationship="Self.FK__OrderFulf__Distr__4BAC3F29" FromRole="Distributor" ToRole="OrderFulfillment" />
+    <NavigationProperty Name="Quotations" Relationship="Self.FK__Quotation__Distr__47DBAE45" FromRole="Distributor" ToRole="Quotation" />
+  </EntityType>
+  <EntityType Name="Order">
+    <Key>
+      <PropertyRef Name="OrderID" />
+    </Key>
+    <Property Name="OrderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CustomerID" Type="Int32" />
+    <Property Name="OrderDate" Type="DateTime" Precision="3" />
+    <Property Name="TotalAmount" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Customer" Relationship="Self.FK__Order__CustomerI__3E52440B" FromRole="Order" ToRole="Customer" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Order__4316F928" FromRole="Order" ToRole="OrderItem" />
+  </EntityType>
+  <EntityType Name="OrderFulfillment">
+    <Key>
+      <PropertyRef Name="FulfillmentID" />
+    </Key>
+    <Property Name="FulfillmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderItemID" Type="Int32" />
+    <Property Name="DistributorID" Type="Int32" />
+    <Property Name="FulfillmentDate" Type="DateTime" Precision="3" />
+    <Property Name="TrackingNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Distributor" Relationship="Self.FK__OrderFulf__Distr__4BAC3F29" FromRole="OrderFulfillment" ToRole="Distributor" />
+    <NavigationProperty Name="OrderItem" Relationship="Self.FK__OrderFulf__Order__4AB81AF0" FromRole="OrderFulfillment" ToRole="OrderItem" />
+  </EntityType>
+  <EntityType Name="OrderItem">
+    <Key>
+      <PropertyRef Name="OrderItemID" />
+    </Key>
+    <Property Name="OrderItemID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderID" Type="Int32" />
+    <Property Name="ProductID" Type="Int32" />
+    <Property Name="Quantity" Type="Int32" Nullable="false" />
+    <Property Name="UnitPrice" Type="Decimal" Precision="10" Scale="2" />
+    <NavigationProperty Name="Order" Relationship="Self.FK__OrderItem__Order__4316F928" FromRole="OrderItem" ToRole="Order" />
+    <NavigationProperty Name="OrderFulfillments" Relationship="Self.FK__OrderFulf__Order__4AB81AF0" FromRole="OrderItem" ToRole="OrderFulfillment" />
+    <NavigationProperty Name="Product" Relationship="Self.FK__OrderItem__Produ__440B1D61" FromRole="OrderItem" ToRole="Product" />
+    <NavigationProperty Name="Quotations" Relationship="Self.FK__Quotation__Order__46E78A0C" FromRole="OrderItem" ToRole="Quotation" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="ProductID" />
+    </Key>
+    <Property Name="ProductID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BasePrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Produ__440B1D61" FromRole="Product" ToRole="OrderItem" />
+  </EntityType>
+  <EntityType Name="Quotation">
+    <Key>
+      <PropertyRef Name="QuotationID" />
+    </Key>
+    <Property Name="QuotationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderItemID" Type="Int32" />
+    <Property Name="DistributorID" Type="Int32" />
+    <Property Name="UnitPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="AvailableQuantity" Type="Int32" Nullable="false" />
+    <Property Name="DeliveryTime" Type="Int32" Nullable="false" />
+    <Property Name="ExpiryDateTime" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="Distributor" Relationship="Self.FK__Quotation__Distr__47DBAE45" FromRole="Quotation" ToRole="Distributor" />
+    <NavigationProperty Name="OrderItem" Relationship="Self.FK__Quotation__Order__46E78A0C" FromRole="Quotation" ToRole="OrderItem" />
+  </EntityType>
+  <Association Name="FK__Order__CustomerI__3E52440B">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+    <End Role="Order" Type="Self.Order" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustomerID" />
+      </Principal>
+      <Dependent Role="Order">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderFulf__Distr__4BAC3F29">
+    <End Role="Distributor" Type="Self.Distributor" Multiplicity="0..1" />
+    <End Role="OrderFulfillment" Type="Self.OrderFulfillment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Distributor">
+        <PropertyRef Name="DistributorID" />
+      </Principal>
+      <Dependent Role="OrderFulfillment">
+        <PropertyRef Name="DistributorID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Quotation__Distr__47DBAE45">
+    <End Role="Distributor" Type="Self.Distributor" Multiplicity="0..1" />
+    <End Role="Quotation" Type="Self.Quotation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Distributor">
+        <PropertyRef Name="DistributorID" />
+      </Principal>
+      <Dependent Role="Quotation">
+        <PropertyRef Name="DistributorID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderItem__Order__4316F928">
+    <End Role="Order" Type="Self.Order" Multiplicity="0..1" />
+    <End Role="OrderItem" Type="Self.OrderItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="OrderID" />
+      </Principal>
+      <Dependent Role="OrderItem">
+        <PropertyRef Name="OrderID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderFulf__Order__4AB81AF0">
+    <End Role="OrderItem" Type="Self.OrderItem" Multiplicity="0..1" />
+    <End Role="OrderFulfillment" Type="Self.OrderFulfillment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OrderItem">
+        <PropertyRef Name="OrderItemID" />
+      </Principal>
+      <Dependent Role="OrderFulfillment">
+        <PropertyRef Name="OrderItemID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderItem__Produ__440B1D61">
+    <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+    <End Role="OrderItem" Type="Self.OrderItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="ProductID" />
+      </Principal>
+      <Dependent Role="OrderItem">
+        <PropertyRef Name="ProductID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Quotation__Order__46E78A0C">
+    <End Role="OrderItem" Type="Self.OrderItem" Multiplicity="0..1" />
+    <End Role="Quotation" Type="Self.Quotation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OrderItem">
+        <PropertyRef Name="OrderItemID" />
+      </Principal>
+      <Dependent Role="Quotation">
+        <PropertyRef Name="OrderItemID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="GadgetHubEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Customers" EntityType="Self.Customer" />
+    <EntitySet Name="Distributors" EntityType="Self.Distributor" />
+    <EntitySet Name="Orders" EntityType="Self.Order" />
+    <EntitySet Name="OrderFulfillments" EntityType="Self.OrderFulfillment" />
+    <EntitySet Name="OrderItems" EntityType="Self.OrderItem" />
+    <EntitySet Name="Products" EntityType="Self.Product" />
+    <EntitySet Name="Quotations" EntityType="Self.Quotation" />
+    <AssociationSet Name="FK__Order__CustomerI__3E52440B" Association="Self.FK__Order__CustomerI__3E52440B">
+      <End Role="Customer" EntitySet="Customers" />
+      <End Role="Order" EntitySet="Orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderFulf__Distr__4BAC3F29" Association="Self.FK__OrderFulf__Distr__4BAC3F29">
+      <End Role="Distributor" EntitySet="Distributors" />
+      <End Role="OrderFulfillment" EntitySet="OrderFulfillments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Quotation__Distr__47DBAE45" Association="Self.FK__Quotation__Distr__47DBAE45">
+      <End Role="Distributor" EntitySet="Distributors" />
+      <End Role="Quotation" EntitySet="Quotations" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderItem__Order__4316F928" Association="Self.FK__OrderItem__Order__4316F928">
+      <End Role="Order" EntitySet="Orders" />
+      <End Role="OrderItem" EntitySet="OrderItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderFulf__Order__4AB81AF0" Association="Self.FK__OrderFulf__Order__4AB81AF0">
+      <End Role="OrderItem" EntitySet="OrderItems" />
+      <End Role="OrderFulfillment" EntitySet="OrderFulfillments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderItem__Produ__440B1D61" Association="Self.FK__OrderItem__Produ__440B1D61">
+      <End Role="Product" EntitySet="Products" />
+      <End Role="OrderItem" EntitySet="OrderItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Quotation__Order__46E78A0C" Association="Self.FK__Quotation__Order__46E78A0C">
+      <End Role="OrderItem" EntitySet="OrderItems" />
+      <End Role="Quotation" EntitySet="Quotations" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
